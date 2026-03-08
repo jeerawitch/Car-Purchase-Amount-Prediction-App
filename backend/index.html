@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+  <head>
+    <title>ANN Prediction</title>
+  </head>
+  <body>
+    <h2>ANN Prediction Form</h2>
+
+    <input id="f1" placeholder="Feature 1" /><br /><br />
+    <input id="f2" placeholder="Feature 2" /><br /><br />
+    <input id="f3" placeholder="Feature 3" /><br /><br />
+    <input id="f4" placeholder="Feature 4" /><br /><br />
+    <input id="f5" placeholder="Feature 5" /><br /><br />
+
+    <button onclick="predict()">Predict</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+      async function predict() {
+        const response = await fetch("http://127.0.0.1:8000/predict", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            f1: parseFloat(document.getElementById("f1").value),
+            f2: parseFloat(document.getElementById("f2").value),
+            f3: parseFloat(document.getElementById("f3").value),
+            f4: parseFloat(document.getElementById("f4").value),
+            f5: parseFloat(document.getElementById("f5").value),
+          }),
+        });
+
+        const data = await response.json();
+
+        if (data.prediction !== undefined) {
+          document.getElementById("result").innerText =
+            "Prediction: " + data.prediction;
+        } else {
+          document.getElementById("result").innerText = "Error: " + data.error;
+        }
+      }
+    </script>
+  </body>
+</html>
